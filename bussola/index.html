@@ -337,10 +337,116 @@
   }
   @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
 
+  /* ================= migliorie UX dicembre 2026 ================= */
+  [hidden]{display:none !important}
+  /* etichette piu' leggibili (anche per chi ha un DSA): niente maiuscolo spaziato e stretto */
+  .card .tag, .kv dt, tbody th, label.f, .tre .lab{
+    font-family:'Nunito Sans','Segoe UI',Tahoma,sans-serif; text-transform:none; letter-spacing:0; font-size:13px; font-weight:700}
+  .rail .n{font-family:'Nunito Sans','Segoe UI',Tahoma,sans-serif; text-transform:none; letter-spacing:0; font-size:12.5px; font-weight:700}
+  .rail .di{display:none}
+  /* passo 1: il codice sempre visibile mentre si muovono i cursori (telefono e tablet) */
+  .codepill{display:none}
+  @media (max-width:820px){
+    .codepill{display:flex; position:sticky; top:var(--railh,52px); z-index:15; justify-content:space-between; align-items:center;
+      margin:22px -16px 0; padding:10px 16px; background:var(--box-bg); color:#FBFAF6; box-shadow:0 6px 14px rgba(22,35,58,.15)}
+    .codepill span{font-weight:700; font-size:14px}
+    .codepill b{font-family:'Oswald',Arial,sans-serif; font-size:24px; letter-spacing:5px; color:var(--code); line-height:1}
+  }
+  /* passo 2: i piu' vicini al codice, il resto a richiesta */
+  .morewrap{margin-top:16px}
+  .morewrap .btn{width:100%; max-width:520px; border-style:dashed}
+  .btn.add .lt{font-family:'Oswald',Arial,sans-serif; font-size:16px}
+  details.srcnote summary{cursor:pointer; color:var(--ink)}
+  details.srcnote p{margin:10px 0 0}
+  /* barra del confronto, sempre visibile al passo 2 */
+  .tray{position:fixed; left:0; right:0; bottom:0; z-index:40; background:var(--hdr); color:#FBFAF6;
+    border-top:1px solid var(--box-line); box-shadow:0 -8px 24px rgba(0,0,0,.18);
+    padding:10px 0 max(10px, env(safe-area-inset-bottom))}
+  .trayin{max-width:1140px; margin:0 auto; padding-inline:18px; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:12px; align-items:center}
+  .traylbl{margin:0; font-size:13px; font-weight:700; color:#B7C4D4; line-height:1.25}
+  .slots{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+  .slot{display:flex; align-items:center; gap:7px; min-height:44px; border-radius:10px; padding:5px 9px; font-size:13px; font-weight:700;
+    line-height:1.2; text-align:left; border:0; color:#fff; cursor:pointer; overflow:hidden}
+  .slot .sl-l{flex:none; font-family:'Oswald',Arial,sans-serif; font-size:17px}
+  .slot .sl-n{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow-wrap:anywhere}
+  .slot .sl-x{flex:none; opacity:.8; font-size:16px}
+  .slot.sA{background:#C2401F}.slot.sB{background:#12756B}.slot.sC{background:#4A5566}
+  .slot.vuoto{background:transparent; border:1.5px dashed #6B7C9C; color:#8FA6B8; cursor:default}
+  .tray .btn{min-height:44px; white-space:nowrap}
+  .tray .btn:disabled{opacity:.45; cursor:not-allowed; filter:none; transform:none}
+  body.has-tray{padding-bottom:84px}
+  body.has-tray .toast{bottom:96px}
+  @media (max-width:640px){
+    .trayin{grid-template-columns:minmax(0,1fr) auto; gap:8px 10px; padding-inline:12px}
+    .traylbl{grid-column:1 / -1}
+    .slot{padding:4px 6px; font-size:11.5px; line-height:1.15; gap:5px}
+    .slot .sl-x{display:none}
+    body.has-tray{padding-bottom:118px}
+    body.has-tray .toast{bottom:128px}
+  }
+  /* passo 3: legenda A, B, C */
+  .cmpkey{display:none}
+  .cmpkey i, td[data-l]::before{font-style:normal; display:inline-grid; place-items:center; width:22px; height:22px; border-radius:6px;
+    color:#fff; font-family:'Oswald',Arial,sans-serif; font-size:13px; font-weight:600}
+  .kA i, td[data-l="A"]::before{background:#C2401F} .kB i, td[data-l="B"]::before{background:#12756B} .kC i, td[data-l="C"]::before{background:#4A5566}
+  td[data-l]::before{display:none}
+  /* passo 4: le note si aprono a richiesta */
+  details.nmore{margin-top:14px}
+  details.nmore > summary{cursor:pointer; font-weight:700; font-size:14.5px; color:var(--teal); list-style:none; padding:6px 0}
+  details.nmore > summary::-webkit-details-marker{display:none}
+  details.nmore > summary::before{content:"+ "}
+  details.nmore[open] > summary::before{content:"\2212  "}
+  details.nmore .fields{margin-top:8px}
+  /* passo 5: riepilogo da mandare a casa */
+  .sharebox{margin-top:18px; background:var(--teal-soft); border:1px solid var(--teal); border-radius:var(--r); padding:20px 22px}
+  .sharebox h3{font-size:22px}
+  .sharebox p{margin:6px 0 14px; max-width:66ch; font-size:15px}
+  .sharebtns{display:flex; flex-wrap:wrap; gap:10px}
+  .sharebtns .btn{text-decoration:none}
+  @media (max-width:560px){
+    /* testata compatta: resta il titolo, il resto e' gia' nella home */
+    header.top{padding-block:12px 12px}
+    header.top .kicker, header.top p.sub{display:none}
+    header.top h1{font-size:24px}
+    /* passi: "Passo 2 di 5 · Gli indirizzi", gli altri come pallini numerati */
+    .rail ol{overflow:visible; gap:4px; align-items:center; padding-block:6px}
+    .rail li{min-width:0; flex:0 0 38px}
+    .rail li.cur{flex:1 1 auto}
+    .rail button{padding:4px; align-items:center}
+    .rail li:not(.cur) button{height:36px; border:1.5px solid var(--line-strong); border-radius:50%; justify-content:center}
+    .rail li:not(.cur) .pw, .rail li:not(.cur) .t{display:none}
+    .rail li.cur{min-width:0; overflow:hidden}
+    .rail li.cur button{flex-direction:row; flex-wrap:nowrap; white-space:nowrap; overflow:hidden; gap:0 6px; align-items:baseline; border-bottom:3px solid var(--coral); color:var(--ink); padding:6px 4px}
+    .rail li.cur .di{display:inline}
+    .rail li.cur .n{font-size:13px}
+    .rail li.cur .t{font-size:14px; overflow:hidden; text-overflow:ellipsis; min-width:0}
+    .rail li.cur .t::before{content:"\00B7  "}
+    .filters{flex-wrap:nowrap; overflow-x:auto; margin-inline:-16px; padding:2px 16px 6px; scrollbar-width:none}
+    .filters::-webkit-scrollbar{display:none}
+    .chip{flex:none}
+    /* confronto: una scheda per ogni domanda, risposte A B C una sotto l'altra */
+    .cmpkey{display:grid; gap:6px; list-style:none; margin:18px 0 0; padding:12px 14px; background:var(--surface); border:1px solid var(--line); border-radius:12px; font-weight:700; font-size:14.5px}
+    .cmpkey li{display:flex; gap:9px; align-items:center}
+    .tablewrap{overflow:visible; border:0; background:transparent; margin-top:12px}
+    .tablewrap table, .tablewrap tbody, .tablewrap tr, .tablewrap th, .tablewrap td{display:block; width:auto; min-width:0}
+    .tablewrap thead{display:none}
+    .tablewrap tbody tr{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 13px; margin-bottom:10px}
+    .tablewrap tbody th{position:static; width:auto; min-width:0; background:transparent; box-shadow:none; padding:0 0 6px; border:0; font-size:14.5px; color:var(--ink)}
+    .tablewrap td{position:relative; padding:4px 0 4px 32px; border:0; font-size:14.5px}
+    .tablewrap td[data-l]::before{content:attr(data-l); display:inline-grid; position:absolute; left:0; top:5px}
+    .sharebtns{flex-direction:column}
+    .sharebtns .btn{width:100%}
+  }
+  @media print{
+    .tray, .codepill, .morewrap, .sharebox, details.srcnote{display:none !important}
+    body.has-tray{padding-bottom:0}
+    details.nmore > summary{display:none}
+  }
+
   .sitenav{display:flex; gap:18px; flex-wrap:wrap; margin:0 0 14px; font-size:14px; font-weight:700}
   .sitenav a{color:#B7C4D4; text-decoration:none}
   .sitenav a:hover{color:#FBFAF6; text-decoration:underline}
-  @media (max-width:560px){ .sitenav{gap:6px 14px; font-size:13px} }
+  @media (max-width:560px){ .sitenav{gap:6px 14px; font-size:13px; margin-bottom:8px} .sitenav a + a{display:none} }
 </style>
 
 <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -357,11 +463,11 @@
 <nav class="rail" aria-label="Passi del percorso">
   <div class="wrap">
     <ol>
-      <li><button type="button" data-go="1" aria-current="true"><span class="n">Passo 1</span><span class="t">Il tuo codice</span></button></li>
-      <li><button type="button" data-go="2"><span class="n">Passo 2</span><span class="t">Gli indirizzi</span></button></li>
-      <li><button type="button" data-go="3"><span class="n">Passo 3</span><span class="t">Il confronto</span></button></li>
-      <li><button type="button" data-go="4"><span class="n">Passo 4</span><span class="t">Le tue scuole</span></button></li>
-      <li><button type="button" data-go="5"><span class="n">Passo 5</span><span class="t">Il verdetto</span></button></li>
+      <li class="cur"><button type="button" data-go="1" aria-current="true"><span class="n"><span class="pw">Passo </span>1<span class="di"> di 5</span></span><span class="t">Il tuo codice</span></button></li>
+      <li><button type="button" data-go="2"><span class="n"><span class="pw">Passo </span>2<span class="di"> di 5</span></span><span class="t">Gli indirizzi</span></button></li>
+      <li><button type="button" data-go="3"><span class="n"><span class="pw">Passo </span>3<span class="di"> di 5</span></span><span class="t">Il confronto</span></button></li>
+      <li><button type="button" data-go="4"><span class="n"><span class="pw">Passo </span>4<span class="di"> di 5</span></span><span class="t">Le tue scuole</span></button></li>
+      <li><button type="button" data-go="5"><span class="n"><span class="pw">Passo </span>5<span class="di"> di 5</span></span><span class="t">Il verdetto</span></button></li>
     </ol>
   </div>
 </nav>
@@ -371,18 +477,19 @@
   <!-- ============ PASSO 1 ============ -->
   <section id="s1" class="panel" aria-labelledby="h1a">
     <h2 class="sec" id="h1a">Da dove parti: i tuoi interessi</h2>
-    <p class="lede">Se hai fatto il test di Holland, sposta ogni cursore in base al punteggio che hai ottenuto in quell&rsquo;area. Se non l&rsquo;hai fatto, puoi farlo adesso sul sito dell&rsquo;INAPP (qui sotto), oppure leggere le sei descrizioni e dare a ognuna un voto da 0 a 10: <b>quanto ti somiglia?</b> Non serve essere precisi al millimetro.</p>
+    <p class="lede">Hai fatto il test di Holland? Sposta ogni cursore sul punteggio che hai ottenuto in quell&rsquo;area. Non l&rsquo;hai fatto? Puoi farlo adesso sul sito dell&rsquo;INAPP (qui sotto), oppure dare a ogni descrizione un voto da 0 a 10: <b>quanto ti somiglia?</b></p>
 
     <div class="holland">
       <p class="hq"><b>Non hai fatto il test di Holland?</b> Puoi farlo adesso, gratis, sul sito dell&rsquo;INAPP, l&rsquo;istituto pubblico che lo propone: servono circa 5 minuti e nessuna registrazione.</p>
       <ol class="hsteps">
         <li>Alla voce &laquo;Titolo di studi&raquo; scegli <b>Licenza media</b> e premi <b>Inizia il test</b>.</li>
         <li>Spunta le professioni, le attivit&agrave; e le competenze che ti somigliano, poi premi <b>Invia</b>.</li>
-        <li>Torna su questa pagina (resta aperta) e sposta i cursori: pi&ugrave; alto &egrave; il risultato in un&rsquo;area, pi&ugrave; a destra va il cursore.</li>
+        <li>Torna su questa pagina (resta aperta) e sposta i cursori: pi&ugrave; alto &egrave; il risultato in un&rsquo;area, pi&ugrave; a destra va il cursore (per esempio: l&rsquo;area con il punteggio pi&ugrave; alto a 10, le altre in proporzione).</li>
       </ol>
       <a class="btn small add" href="https://www.inapp.gov.it/professioni/strumenti-per-l-orientamento/holland/" target="_blank" rel="noopener">Fai il test sul sito INAPP <span aria-hidden="true">&#8599;</span><span class="sr"> (si apre in una nuova scheda)</span></a>
     </div>
 
+    <div class="codepill" aria-hidden="true"><span>Il tuo codice</span><b id="codeMini">&mdash;&mdash;&mdash;</b></div>
     <div class="riasec" id="riasec"></div>
 
     <div class="codebox">
@@ -400,13 +507,13 @@
     <div class="actions">
       <button class="btn" type="button" data-go="2">Vai agli indirizzi &rarr;</button>
     </div>
-    <p class="resetline">Computer gi&agrave; usato da qualcun altro? <button class="linkbtn" type="button" data-reset>Ricomincia da capo</button></p>
+    <p class="resetline">Stai usando un computer della scuola o di qualcun altro? <button class="linkbtn" type="button" data-reset>Ricomincia da capo</button></p>
   </section>
 
   <!-- ============ PASSO 2 ============ -->
   <section id="s2" class="panel" aria-labelledby="h2a" hidden>
     <h2 class="sec" id="h2a">Gli indirizzi che esistono</h2>
-    <p class="lede">Sono gli indirizzi attivi in <span data-cfg="territorio">provincia di Varese</span>: licei, licei tecnologici (gli ex istituti tecnici), licei professionali (gli ex istituti professionali) e percorsi IeFP. In cima trovi quelli pi&ugrave; vicini al tuo codice. Aprine almeno cinque, poi scegline tre e compila la scheda <b>Analisi degli indirizzi</b> (foglio 1): un indirizzo per colonna, <b>A</b>, <b>B</b> e <b>C</b>.</p>
+    <p class="lede">Sono gli indirizzi attivi in <span data-cfg="territorio">provincia di Varese</span>: licei, licei tecnologici (gli ex istituti tecnici), licei professionali (gli ex istituti professionali) e IeFP, cio&egrave; corsi di 3 o 4 anni che danno una qualifica professionale. In cima trovi quelli pi&ugrave; vicini al tuo codice. Aprine almeno cinque, poi aggiungine tre al confronto: diventano le colonne <b>A</b>, <b>B</b> e <b>C</b> della scheda <b>Analisi degli indirizzi</b> (foglio 1).</p>
 
     <div class="casa">
       <label class="f" for="casa">Da dove parti la mattina?<select id="casa"></select></label>
@@ -425,13 +532,14 @@
     <p class="count" id="count"></p>
 
     <div class="grid" id="cards"></div>
+    <div class="morewrap" id="morewrap" hidden><button class="btn ghost" type="button" id="moreBtn"></button></div>
 
     <div class="actions">
       <button class="btn ghost" type="button" data-go="1">&larr; Torna al codice</button>
       <button class="btn" type="button" data-go="3">Confronta i preferiti &rarr;</button>
     </div>
 
-    <p class="srcnote"><b>Da dove vengono questi numeri.</b>
+    <details class="srcnote"><summary><b>Da dove vengono questi numeri</b> &middot; fonti e note</summary><p>
       Le scuole statali, le distanze e gli iscritti vengono dagli open data del Ministero
       dell&rsquo;Istruzione e dall&rsquo;Anagrafe Scuole di Regione Lombardia; l&rsquo;offerta &egrave; quella
       rilevata nel <span data-cfg="anno">2024/25</span>, aggiornata con il Piano dell&rsquo;offerta formativa 2027/28 della Provincia di Varese: gli indirizzi nuovi sono segnalati, quelli che non partono pi&ugrave; in prima sono stati tolti.
@@ -449,13 +557,13 @@
       di Varese): la percentuale dice quante assunzioni previste, su 100, sono difficili da coprire.
       Le distanze sono in linea d&rsquo;aria dal centro del comune che hai scelto in cima a questo passo
       (centri dei comuni: Wikidata, elenco dei comuni: ISTAT). Una distanza con la tilde (~) vuol dire
-      che la scuola &egrave; collocata sul centro del suo comune, non sull&rsquo;indirizzo esatto.</p>
+      che la scuola &egrave; collocata sul centro del suo comune, non sull&rsquo;indirizzo esatto.</p></details>
   </section>
 
   <!-- ============ PASSO 3 ============ -->
   <section id="s3" class="panel" aria-labelledby="h3a" hidden>
     <h2 class="sec" id="h3a">Il confronto</h2>
-    <p class="lede">Massimo tre indirizzi, uno accanto all&rsquo;altro. Guardali riga per riga: la differenza vera fra due scuole di solito sta nelle materie di indirizzo e in quello che puoi fare dopo.</p>
+    <p class="lede">Massimo tre indirizzi, messi a confronto. Guardali voce per voce: la differenza vera fra due scuole di solito sta nelle materie di indirizzo e in quello che puoi fare dopo.</p>
     <div id="cmp"></div>
     <div class="actions">
       <button class="btn ghost" type="button" data-go="2">&larr; Torna agli indirizzi</button>
@@ -472,7 +580,7 @@
     </div>
 
     <h2 class="sec" id="h4a">Le tue scuole</h2>
-    <p class="lede">Ultimo passo: per ogni indirizzo scegli dal men&ugrave; una delle scuole della provincia che lo offrono. Se la tua non c&rsquo;&egrave;, cercala sulla Guida PerCorsi e scrivila a mano. Poi stampa e portala a casa.</p>
+    <p class="lede">Quasi finito: per ogni indirizzo scegli dal men&ugrave; una delle scuole della provincia che lo offrono. Se la tua non c&rsquo;&egrave;, cercala sulla Guida PerCorsi e scrivila a mano. Poi stampa e portala a casa.</p>
 
     <div class="nameline">
       <label class="f" for="stud">Nome e cognome · non viene salvato<input type="text" id="stud" placeholder="Il tuo nome"></label>
@@ -510,6 +618,15 @@
 
     <div id="verdetto"></div>
 
+    <div class="sharebox" id="sharebox" hidden>
+      <h3>Fallo vedere a casa</h3>
+      <p>Manda ai tuoi genitori un riepilogo: il tuo codice, gli indirizzi, le scuole e i tre numeri. Parte dal tuo telefono o computer: la Bussola non lo invia e non lo salva da nessuna parte.</p>
+      <div class="sharebtns">
+        <a class="btn" id="shareWa" href="https://wa.me/" target="_blank" rel="noopener">Manda su WhatsApp<span class="sr"> (si apre WhatsApp)</span></a>
+        <button class="btn ghost" type="button" id="shareCopy">Copia il riepilogo</button>
+      </div>
+    </div>
+
     <div class="actions">
       <button class="btn ghost" type="button" data-go="4">&larr; Torna alle scuole</button>
       <button class="btn ghost" type="button" data-go="2">Cambia indirizzi</button>
@@ -519,6 +636,14 @@
       <button class="btn ghost small" type="button" data-reset>Ho finito: cancella i miei dati da questo computer</button>
     </div>
   </section>
+</div>
+
+<div class="tray" id="tray" hidden>
+  <div class="trayin" role="region" aria-label="Il tuo confronto">
+    <p class="traylbl" id="traylbl">Il tuo confronto</p>
+    <div class="slots" id="slots"></div>
+    <button class="btn small" type="button" data-go="3" id="trayGo">Confronta &rarr;</button>
+  </div>
 </div>
 
 <script>
@@ -541,6 +666,7 @@
     territorio: "provincia di Varese",       // la zona coperta dai dati, come si legge nelle frasi
     comune_partenza: "Gallarate",            // comune da cui si misurano le distanze finche' il ragazzo non sceglie il suo
     provincia:  "VA",                        // sigla della provincia delle scuole nei dati (avviso per chi abita fuori)
+    sito:       "https://bussolasuperiori.github.io/bussola/",  // indirizzo citato nel riepilogo da mandare a casa (passo 5)
     logo:       LOGO_STAMPA                  // logo in alto a destra nella stampa del passo 4 (null = nessuno)
   };
 
@@ -908,8 +1034,10 @@
 
 
   /* ---------------- stato ---------------- */
-  var scores = {R:5,I:5,A:5,S:5,E:5,C:5};
-  var filter = "all", onlyMine = false, picked = [], step = 1;
+  var scores = {R:0,I:0,A:0,S:0,E:0,C:0};   // si parte da zero: il codice compare solo muovendo i cursori
+  var filter = "all", onlyMine = false, picked = [], step = 1, showAll = false;
+  var PRIMI = 8;   // passo 2: quanti indirizzi mostrare subito, prima di "vedi gli altri"
+  var LET = ["A","B","C"];
   var notes = {};
 
   // Formato del salvataggio (chiave "bussola"):
@@ -990,8 +1118,10 @@
   function renderCode(){
     var t = topLetters(), el = document.getElementById("code"), ex = document.getElementById("codeExp");
     // tutti i cursori uguali (anche all'inizio, tutti a 5): non c'e' ancora un codice da mostrare
-    if(allZero() || allEqual()){ el.textContent = "———"; ex.textContent = "Muovi i cursori: qui compaiono le tue tre lettere più alte."; return; }
+    var mini = document.getElementById("codeMini");
+    if(allZero() || allEqual()){ el.textContent = "———"; if(mini) mini.textContent = "———"; ex.textContent = "Muovi i cursori: qui compaiono le tue tre lettere più alte."; return; }
     el.textContent = t.join("");
+    if(mini) mini.textContent = t.join(" · ");
     var nm = function(k){ return AREAS.filter(function(a){return a.k===k})[0].nm.toLowerCase(); };
     var names = t.map(nm);
     var txt = "Le tue tre aree più forti sono " + names[0] + ", " + names[1] + " e " + names[2] +
@@ -1165,14 +1295,22 @@
     });
     idx.sort(function(a,b){ return affinity(C[b])-affinity(C[a]) || C[a].n.localeCompare(C[b].n); });
 
-    document.getElementById("count").innerHTML = idx.length + " indirizzi mostrati &middot; distanze in linea d&rsquo;aria da " + esc(DB.da) +
+    // con un codice e senza filtri si vedono prima i piu' vicini, gli altri a richiesta (su telefono 50 schede sono troppe)
+    var corto = filter === "all" && !onlyMine && t.length > 0 && idx.length > PRIMI;
+    var mw = document.getElementById("morewrap"), mb = document.getElementById("moreBtn");
+    if(mw){
+      mw.hidden = !corto;
+      if(mb) mb.textContent = showAll ? "Mostra solo i " + PRIMI + " più vicini al tuo codice" : "Vedi gli altri " + (idx.length - PRIMI) + " indirizzi ▾";
+    }
+    document.getElementById("count").innerHTML = (corto && !showAll ? "Ecco i <b>" + PRIMI + " indirizzi più vicini al tuo codice " + t.join("") + "</b>, su " + idx.length + " &middot; distanze in linea d&rsquo;aria da " + esc(DB.da)
+                                                                    : idx.length + " indirizzi mostrati &middot; distanze in linea d&rsquo;aria da " + esc(DB.da)) +
       (onlyMine ? (t.length ? " &mdash; solo quelli che toccano il tuo codice <b>"+t.join("")+"</b>"
                             : " &mdash; ma non hai ancora un codice: torna al passo 1 e muovi i cursori") : "") + ".";
 
     var html = "";
-    idx.forEach(function(i){
+    idx.forEach(function(i, k){
       var c = C[i], on = picked.indexOf(i)>=0, hit = matchCount(c)>=2;
-      html += '<article class="card'+(hit?' hit':'')+'">'+
+      html += '<article class="card'+(hit?' hit':'')+'"'+(corto && !showAll && k >= PRIMI ? ' hidden' : '')+'>'+
         '<span class="tag">'+TYPE_LABEL[c.t]+'</span>'+
         '<h3>'+c.n+'</h3>'+
         '<div class="lets" aria-label="Aree RIASEC di questo indirizzo">'+
@@ -1187,12 +1325,12 @@
             oreBlock(c)+
             schoolList(c)+
             jobBlock(c)+
+            '<dt>Per saperne di più</dt><dd><a class="lnk" target="_blank" rel="noopener" href="'+gpUrl(c)+'">Sulla Guida Percorsi &#8599;</a></dd>'+
           '</dl>'+
         '</details>'+
         '<div class="foot">'+
           '<button class="btn small add'+(on?' on':'')+'" type="button" data-pick="'+i+'" aria-pressed="'+(on?'true':'false')+'">'+
-            (on?'&#10003; Nel confronto':'<span class="pl" aria-hidden="true">+</span> Aggiungi al confronto')+'</button>'+
-          '<a class="lnk" target="_blank" rel="noopener" href="'+gpUrl(c)+'">Sulla Guida Percorsi &#8599;</a>'+
+            (on?'&#10003; Nel confronto: colonna <span class="lt">'+LET[picked.indexOf(i)]+'</span>':'<span class="pl" aria-hidden="true">+</span> Aggiungi al confronto')+'</button>'+
         '</div>'+
       '</article>';
     });
@@ -1212,7 +1350,32 @@
       if(picked.length>=3){ toast("Puoi confrontare al massimo 3 indirizzi: togline uno prima di aggiungerne un altro."); return; }
       picked.push(i);
     }
-    save(); renderCards(); renderCmp(); renderSheets(); renderVerdetto();
+    save(); renderCards(); renderCmp(); renderSheets(); renderVerdetto(); renderTray();
+  }
+
+  /* barra del confronto: le tre colonne A, B, C sempre sotto gli occhi al passo 2 */
+  function renderTray(){
+    var tr = document.getElementById("tray");
+    if(!tr) return;
+    var on = step === 2;
+    tr.hidden = !on;
+    document.body.classList.toggle("has-tray", on);
+    if(!on) return;
+    var h = "";
+    for(var k=0;k<3;k++){
+      if(picked[k] != null){
+        var nm = C[picked[k]].n;
+        h += '<button type="button" class="slot s'+LET[k]+'" data-unpick="'+picked[k]+'" aria-label="Colonna '+LET[k]+': '+esc(deent(nm))+'. Tocca per toglierlo dal confronto">'+
+             '<span class="sl-l">'+LET[k]+'</span><span class="sl-n">'+nm+'</span><span class="sl-x" aria-hidden="true">&times;</span></button>';
+      } else {
+        h += '<span class="slot vuoto"><span class="sl-l">'+LET[k]+'</span><span class="sl-n">libero</span></span>';
+      }
+    }
+    document.getElementById("slots").innerHTML = h;
+    document.getElementById("traylbl").textContent = picked.length
+      ? "Il tuo confronto · " + picked.length + " di 3 (tocca per togliere)"
+      : "Il tuo confronto · aggiungi fino a 3 indirizzi";
+    document.getElementById("trayGo").disabled = !picked.length;
   }
 
   /* ---------------- passo 3 ---------------- */
@@ -1223,7 +1386,7 @@
       return;
     }
     var rows = [["Tipo di scuola", function(c){return TYPE_LABEL[c.t]}],
-                ["Aree RIASEC", function(c){return c.r.join(" &middot; ")}],
+                ["Le lettere (aree di interesse)", function(c){return c.r.join(" &middot; ")}],
                 ["Che cosa fai", function(c){return c.w}],
                 ["Materie di indirizzo", function(c){return c.m}],
                 ["E dopo?", function(c){return c.d}],
@@ -1259,12 +1422,14 @@
                 ["Ore a settimana", function(c){ return oreShort(c); }],
                 ["Lingue straniere", function(c){ return liShort(c); }],
                 ["Approfondisci", function(c){return '<a target="_blank" rel="noopener" href="'+gpUrl(c)+'">'+GP_ED+' &#8599;</a>'}]];
-    var h = '<div class="tablewrap"><table><thead><tr><th scope="col">&nbsp;</th>';
+    var h = '<ol class="cmpkey" aria-hidden="true">';
+    picked.forEach(function(i, k){ h += '<li class="k'+LET[k]+'"><i>'+LET[k]+'</i>'+C[i].n+'</li>'; });
+    h += '</ol><div class="tablewrap"><table><thead><tr><th scope="col">&nbsp;</th>';
     picked.forEach(function(i){ h += '<th scope="col">'+C[i].n+'</th>'; });
     h += '</tr></thead><tbody>';
     rows.forEach(function(r){
       h += '<tr><th scope="row">'+r[0]+'</th>';
-      picked.forEach(function(i){ h += '<td>'+r[1](C[i])+'</td>'; });
+      picked.forEach(function(i, k){ h += '<td data-l="'+LET[k]+'">'+r[1](C[i])+'</td>'; });
       h += '</tr>';
     });
     h += '</tbody></table></div>';
@@ -1315,10 +1480,11 @@
           '<label class="f">Comune<input type="text" id="n'+i+'_c" value="'+esc(n.c||"")+'" placeholder="Dove si trova"></label>'+
           '<label class="f">Data open day<input type="text" id="n'+i+'_o" value="'+esc(n.o||"")+'" placeholder="gg/mm"></label>'+
         '</div>'+
-        '<div class="fields" style="margin-top:14px">'+
+        '<details class="nmore"'+((n.p||n.d)?' open':'')+'><summary>Cosa mi convince e cosa mi preoccupa</summary>'+
+        '<div class="fields">'+
           '<label class="f">Cosa mi convince<textarea id="n'+i+'_p">'+esc(n.p||"")+'</textarea></label>'+
           '<label class="f">Cosa mi preoccupa<textarea id="n'+i+'_d">'+esc(n.d||"")+'</textarea></label>'+
-        '</div>'+
+        '</div></details>'+
       '</div>';
     });
     host.innerHTML = h;
@@ -1433,6 +1599,35 @@
       '<li>Se non \u00e8 cambiato niente, va benissimo: adesso per\u00f2 sai <b>perch\u00e9</b>.</li>' +
       '</ol></div></div>';
     host.innerHTML = out;
+    renderShare();
+  }
+
+  /* riepilogo in testo semplice, per WhatsApp o da incollare dove si vuole */
+  function riepilogo(){
+    var t = topLetters(), righe = ["La mia Bussola Superiori"];
+    if(t.length && !allEqual()) righe.push("Il mio codice: " + t.join(" · "));
+    picked.forEach(function(i, k){
+      var c = C[i], n = notes[i] || {}, L = schoolsFor(c), j = lavOf(c);
+      var scelta = n.s ? schoolByName(c, n.s) : null;
+      righe.push("");
+      righe.push(LET[k] + ". " + deent(c.n) + " · " + deent(TYPE_LABEL[c.t]));
+      if(scelta) righe.push("Scuola: " + scelta.n + ", " + scelta.c + " (" + kmTxt(scelta) + ")");
+      else if(n.s) righe.push("Scuola: " + n.s);
+      righe.push("Scuole in provincia: " + (L.length ? nInst(L) + ", la più vicina a " + L[0].c + " (" + kmTxt(L[0]) + ")" : "nessuna nei dati"));
+      if(c.t === "liceo") righe.push("Le imprese la trovano? Liceo: prepara a continuare a studiare");
+      else if(j) righe.push("Le imprese la trovano? " + pct(j.d) + " delle assunzioni è difficile da coprire (" + medLab(j) + ": " + pct(j.m) + ")");
+      if(scelta && scelta.ten) righe.push("In seconda, ogni 100 in prima: " + scelta.ten + " (in provincia metà delle scuole è a " + MEDIANA + " o più)");
+    });
+    righe.push("");
+    righe.push("Fatto con la Bussola Superiori: " + CONFIG.sito);
+    return righe.join("\n").replace(/&nbsp;/g, " ");
+  }
+  function renderShare(){
+    var b = document.getElementById("sharebox");
+    if(!b) return;
+    b.hidden = !picked.length;
+    if(!picked.length) return;
+    document.getElementById("shareWa").href = "https://wa.me/?text=" + encodeURIComponent(riepilogo());
   }
 
   /* ---------------- navigazione ---------------- */
@@ -1441,7 +1636,9 @@
     [1,2,3,4,5].forEach(function(k){ document.getElementById("s"+k).hidden = (k!==n); });
     Array.prototype.forEach.call(document.querySelectorAll('.rail button'), function(b){
       b.setAttribute("aria-current", b.getAttribute("data-go")==String(n) ? "true" : "false");
+      b.parentNode.classList.toggle("cur", b.getAttribute("data-go")==String(n));
     });
+    renderTray(); railH();
     if(n===2) renderCards();
     if(n===3) renderCmp();
     if(n===4) renderSheets();
@@ -1474,8 +1671,28 @@
   renderCmp();
   renderSheets();
   renderVerdetto();
+  renderTray();
 
   document.addEventListener("click", function(e){
+    var u = e.target.closest ? e.target.closest("[data-unpick]") : null;
+    if(u){ togglePick(parseInt(u.getAttribute("data-unpick"),10)); return; }
+    if(e.target.closest && e.target.closest("#moreBtn")){
+      showAll = !showAll; renderCards();
+      if(!showAll){ var cs = document.getElementById("cards"); if(cs) cs.scrollIntoView({block:"start"}); }
+      return;
+    }
+    if(e.target.closest && e.target.closest("#shareCopy")){
+      var testo = riepilogo(), fatto = function(){ toast("Riepilogo copiato: incollalo in un messaggio o in una mail."); };
+      var aMano = function(){
+        var ta = document.createElement("textarea"); ta.value = testo; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false; try{ ok = document.execCommand("copy"); }catch(err){}
+        document.body.removeChild(ta);
+        if(ok) fatto(); else toast("Non riesco a copiare da qui: usa il pulsante WhatsApp oppure scrivi i numeri sulla scheda.", 7000);
+      };
+      try{ navigator.clipboard.writeText(testo).then(fatto, aMano); }catch(err){ aMano(); }
+      return;
+    }
     var g = e.target.closest ? e.target.closest("[data-go]") : null;
     if(g){ go(parseInt(g.getAttribute("data-go"),10)); return; }
     var r = e.target.closest ? e.target.closest("[data-reset]") : null;
@@ -1488,9 +1705,9 @@
         return;
       }
       try{ localStorage.removeItem("bussola"); }catch(err){}
-      scores = {R:5,I:5,A:5,S:5,E:5,C:5}; picked = []; notes = {};
+      scores = {R:0,I:0,A:0,S:0,E:0,C:0}; picked = []; notes = {}; showAll = false;
       setVal("stud",""); setVal("cls",""); setCasa(null);
-      buildAreas(); renderCode(); renderCards(); renderCmp(); renderSheets(); renderVerdetto();
+      buildAreas(); renderCode(); renderCards(); renderCmp(); renderSheets(); renderVerdetto(); renderTray();
       r.classList.remove("armed"); r.textContent = r.getAttribute("data-label");
       go(1); window.scrollTo(0,0);
       toast("Fatto: la Bussola è di nuovo vuota.");
@@ -1504,7 +1721,7 @@
       Array.prototype.forEach.call(document.querySelectorAll("[data-f]"), function(b){
         b.setAttribute("aria-pressed", b===f ? "true":"false");
       });
-      renderCards(); return;
+      showAll = false; renderCards(); return;
     }
     if(e.target.id==="onlyMine"){
       onlyMine = !onlyMine;
@@ -1514,6 +1731,18 @@
   });
 
   document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+  // in stampa servono tutti i riquadri per scrivere a mano, anche quelli chiusi
+  var chiusi = [];
+  window.addEventListener("beforeprint", function(){
+    chiusi = Array.prototype.filter.call(document.querySelectorAll("details.nmore"), function(d){ return !d.open; });
+    chiusi.forEach(function(d){ d.open = true; });
+  });
+  window.addEventListener("afterprint", function(){ chiusi.forEach(function(d){ d.open = false; }); chiusi = []; });
+
+  // altezza della barra dei passi: la pastiglia del codice si ferma subito sotto
+  function railH(){ var r = document.querySelector(".rail"); if(r) document.documentElement.style.setProperty("--railh", r.offsetHeight + "px"); }
+  railH(); window.addEventListener("resize", railH); window.addEventListener("load", railH);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(railH);
 })();
 </script>
 

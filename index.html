@@ -17,6 +17,18 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js" defer></script>
+<style>
+  /* due porte d'ingresso: ragazzi e genitori (piu' quella per la Bussola Universita', in arrivo) */
+  .doors{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:12px; margin-top:28px; max-width:860px}
+  .door{display:block; border-radius:16px; padding:16px 20px; text-decoration:none; font-weight:800; font-size:18px; line-height:1.25}
+  .door small{display:block; font-weight:600; font-size:14.5px; margin-top:4px; opacity:.9}
+  .door .arr{display:inline-block; transition:transform .25s ease}
+  .door:hover .arr{transform:translateX(4px)}
+  .door.d1{background:#FF8163; color:#251009; box-shadow:0 10px 26px rgba(255,129,99,.3)}
+  .door.d2{background:#FBFAF6; color:#16233A}
+  .door.d3{border:1.5px dashed rgba(251,250,246,.35); color:#B7C4D4; font-size:16px; cursor:default}
+  .door:focus-visible{outline:3px solid #4FD3C0; outline-offset:3px}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
@@ -54,9 +66,10 @@
       <p class="kicker rise"><img src="assets/logo-parole-insieme.png" alt="" width="526" height="166">Parole Insieme · Gallarate</p>
       <h1 id="t-hero" class="rise">Scegliere la scuola superiore <em>con dati veri</em></h1>
       <p class="sub rise">Strumenti gratuiti per ragazzi di terza media e per le loro famiglie, pensati per la provincia di Varese. Niente registrazione, niente pubblicità.</p>
-      <div class="hero-cta rise">
-        <a class="btn" href="bussola/">Apri la Bussola <span class="arr" aria-hidden="true">→</span></a>
-        <a class="textlink" href="famiglie.html">Sono un genitore</a>
+      <div class="doors rise">
+        <a class="door d1" href="bussola/">Sono in terza media <span class="arr" aria-hidden="true">→</span><small>Apri la Bussola: dai tuoi interessi alle scuole vicine a casa</small></a>
+        <a class="door d2" href="famiglie.html">Sono un genitore <span class="arr" aria-hidden="true">→</span><small>Come aiutare nella scelta senza decidere al posto loro</small></a>
+        <p class="door d3">Sono in 4ª o 5ª superiore<small>Bussola Università: in preparazione</small></p>
       </div>
     </div>
   </section>
@@ -69,17 +82,18 @@
         <h2 id="t-bussola">Bussola Superiori</h2>
         <p class="desc">Parti dai tuoi interessi e arrivi agli indirizzi e alle scuole che esistono davvero qui intorno: quanto sono lontane, quanti ragazzi arrivano in seconda, cosa cercano le imprese della provincia, quante ore di lezione e di laboratorio ci sono al primo anno.</p>
         <dl class="stats" aria-label="In breve">
-          <div><dt>istituti</dt><dd>69</dd></div>
+          <div><dt>istituti statali</dt><dd>69</dd></div>
+          <div><dt>paritarie</dt><dd>21</dd></div>
+          <div><dt>centri di formazione</dt><dd>18</dd></div>
           <div><dt>indirizzi</dt><dd>50</dd></div>
-          <div><dt>passi</dt><dd>5</dd></div>
         </dl>
         <p class="pill"><span aria-hidden="true">📱</span> Funziona anche da telefono</p>
         <div><a class="btn" href="bussola/">Apri la Bussola <span class="arr" aria-hidden="true">→</span></a></div>
       </div>
       <ol class="steps-mini" aria-label="Come funziona">
-        <li><span class="ico" aria-hidden="true">🧭</span><div><b>Il tuo codice</b><span class="t">Tre lettere che dicono da dove conviene iniziare a guardare. Non hai fatto il test di Holland? Dentro trovi il link per farlo online.</span></div></li>
-        <li><span class="ico" aria-hidden="true">🔍</span><div><b>Indirizzi e scuole</b><span class="t">Licei, licei tecnologici e professionali (gli ex tecnici e professionali) e IeFP, con le scuole più vicine.</span></div></li>
-        <li><span class="ico" aria-hidden="true">⚖️</span><div><b>Il confronto e il verdetto</b><span class="t">Tre scuole a confronto, con tre numeri da leggere con calma.</span></div></li>
+        <li><span class="ico" aria-hidden="true">🧭</span><div><b>Passo 1 · Il tuo codice</b><span class="t">Tre lettere che dicono da dove conviene iniziare a guardare. Non hai fatto il test di Holland? Dentro trovi il link per farlo online.</span></div></li>
+        <li><span class="ico" aria-hidden="true">🔍</span><div><b>Passi 2 e 3 · Indirizzi e confronto</b><span class="t">Licei, licei tecnologici e professionali (gli ex tecnici e professionali) e IeFP, con le scuole più vicine. Poi ne metti tre a confronto.</span></div></li>
+        <li><span class="ico" aria-hidden="true">⚖️</span><div><b>Passi 4 e 5 · Le tue scuole e il verdetto</b><span class="t">Per ogni indirizzo scegli una scuola e guardi tre numeri da leggere con calma. Alla fine puoi mandare il riepilogo a casa.</span></div></li>
       </ol>
     </article>
 
