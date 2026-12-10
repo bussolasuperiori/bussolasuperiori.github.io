@@ -132,6 +132,8 @@ h2{font-size:clamp(30px,4.2vw,42px)}
 .stats div{display:flex; flex-direction:column}
 .stats dd{order:-1; margin:0; font-family:'Oswald',Arial,sans-serif; font-weight:600; font-size:34px; line-height:1; color:var(--teal)}
 .stats dt{font-size:14px; font-weight:700; color:var(--muted); margin-top:4px}
+/* su telefono i numeri vanno in colonna, allineati (prima andavano a capo a caso) */
+@media (max-width:560px){ .stats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 20px} }
 .pill{display:inline-flex; align-items:center; gap:8px; margin-top:18px; background:var(--teal-soft); color:var(--teal); font-weight:700; font-size:14px; padding:6px 14px; border-radius:999px}
 
 .steps-mini{list-style:none; margin:0; padding:0; display:grid; gap:0; counter-reset:s}
