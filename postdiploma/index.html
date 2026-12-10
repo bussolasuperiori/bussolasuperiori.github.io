@@ -484,6 +484,9 @@
     #s5{display:block !important}
     .verd{box-shadow:none; border:1pt solid #999}
   }
+  .card .foot .cmpb{margin-left:0}
+  .card .foot .cmpb.on{border-color:var(--teal,#12756B); color:var(--teal,#12756B)}
+  th .slot.letter{display:inline-flex; min-height:0; padding:1px 7px; font-family:'Oswald',Arial,sans-serif; font-size:14px; cursor:default; vertical-align:1px}
 </style>
 
 <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -500,11 +503,11 @@
 <nav class="rail" aria-label="Passi del percorso">
   <div class="wrap">
     <ol>
-      <li><button type="button" data-go="1" aria-current="true"><span class="n">Passo 1</span><span class="t">Da dove parti</span></button></li>
-      <li><button type="button" data-go="2"><span class="n">Passo 2</span><span class="t">Le aree</span></button></li>
-      <li><button type="button" data-go="3"><span class="n">Passo 3</span><span class="t">I corsi</span></button></li>
-      <li><button type="button" data-go="4"><span class="n">Passo 4</span><span class="t">Il calendario</span></button></li>
-      <li><button type="button" data-go="5"><span class="n">Passo 5</span><span class="t">Il verdetto</span></button></li>
+      <li class="cur"><button type="button" data-go="1" aria-current="true"><span class="n"><span class="pw">Passo </span>1<span class="di"> di 5</span></span><span class="t">Da dove parti</span></button></li>
+      <li><button type="button" data-go="2"None><span class="n"><span class="pw">Passo </span>2<span class="di"> di 5</span></span><span class="t">Le aree</span></button></li>
+      <li><button type="button" data-go="3"None><span class="n"><span class="pw">Passo </span>3<span class="di"> di 5</span></span><span class="t">I corsi</span></button></li>
+      <li><button type="button" data-go="4"None><span class="n"><span class="pw">Passo </span>4<span class="di"> di 5</span></span><span class="t">Il calendario</span></button></li>
+      <li><button type="button" data-go="5"None><span class="n"><span class="pw">Passo </span>5<span class="di"> di 5</span></span><span class="t">Il verdetto</span></button></li>
     </ol>
   </div>
 </nav>
@@ -622,6 +625,14 @@
   </section>
 </div>
 
+<div class="tray" id="tray" hidden>
+  <div class="trayin" role="region" aria-label="Il tuo confronto">
+    <p class="traylbl" id="traylbl">Il tuo confronto</p>
+    <div class="slots" id="slots"></div>
+    <button class="btn small" type="button" data-go="5" id="trayGo">Confronta &rarr;</button>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -733,6 +744,7 @@
       '<div class="badges">'+accBadge(c)+(lingua(c)?'<span class="badge">'+lingua(c)+'</span>':'')+'</div>'+
       (c.no?'<p class="what">'+esc(c.no)+'</p>':'')+
       '<div class="foot"><button type="button" class="btn small add'+(on?' on':'')+'" data-save="'+c.id+'" aria-pressed="'+on+'">'+(on?'✓ Salvato':'<span class="pl" aria-hidden="true">+</span> Salva')+'</button>'+
+      '<button type="button" class="btn small ghost cmpb'+(S.cmp.indexOf(c.id)>=0?' on':'')+'" data-cmpc="'+c.id+'" aria-pressed="'+(S.cmp.indexOf(c.id)>=0)+'">'+(S.cmp.indexOf(c.id)>=0?'✓ Nel confronto ('+LET[S.cmp.indexOf(c.id)]+')':'⚖️ Confronta')+'</button>'+
       '<a class="lnk" href="'+esc(c.f)+'" target="_blank" rel="noopener">Fonte ufficiale<span class="sr"> (si apre in una nuova scheda)</span></a></div></article>';
   }
   function drawCorsi(){
@@ -747,8 +759,34 @@
       var id=b.dataset.save, i=S.sv.indexOf(id);
       if(i>=0){ S.sv.splice(i,1); var j=S.cmp.indexOf(id); if(j>=0) S.cmp.splice(j,1); }
       else { if(S.sv.length>=MAX_SAVE){ toast("Hai già salvato "+MAX_SAVE+" corsi. Togline uno prima."); return; } S.sv.push(id); toast("Salvato. Lo ritrovi al passo 4."); }
-      save(); drawCorsi();
+      save(); drawCorsi(); renderTray();
     }); });
+    $$("[data-cmpc]").forEach(function(b){ b.addEventListener("click",function(){ toggleCmp(b.dataset.cmpc); drawCorsi(); }); });
+  }
+  // ---------- barra del confronto (A, B, C sempre sotto gli occhi ai passi 3 e 4) ----------
+  var LET = ["A","B","C"];
+  function toggleCmp(id){
+    var i=S.cmp.indexOf(id);
+    if(i>=0){ S.cmp.splice(i,1); save(); renderTray(); return; }
+    if(S.cmp.length>=3){ toast("Al massimo tre corsi a confronto: togline uno dalla barra in basso."); return; }
+    if(S.sv.indexOf(id)<0){ if(S.sv.length>=MAX_SAVE){ toast("Hai già salvato "+MAX_SAVE+" corsi. Togline uno prima."); return; } S.sv.push(id); }
+    S.cmp.push(id); save(); renderTray();
+    toast("Aggiunto al confronto come "+LET[S.cmp.length-1]+".");
+  }
+  function renderTray(){
+    var tr=$("#tray"), on = cur===3 || cur===4;
+    tr.hidden = !on; document.body.classList.toggle("has-tray", on);
+    if(!on) return;
+    var h="";
+    for(var k=0;k<3;k++){
+      var id=S.cmp[k], c=id&&BYID[id];
+      h += c ? '<button type="button" class="slot s'+LET[k]+'" data-unc="'+id+'" aria-label="Colonna '+LET[k]+': '+esc(c.n)+', '+esc(c.at)+'. Tocca per toglierlo dal confronto"><span class="sl-l">'+LET[k]+'</span><span class="sl-n">'+esc(c.n)+' · '+esc(c.at)+'</span><span class="sl-x" aria-hidden="true">&times;</span></button>'
+             : '<span class="slot vuoto"><span class="sl-l">'+LET[k]+'</span><span class="sl-n">libero</span></span>';
+    }
+    $("#slots").innerHTML = h;
+    $("#traylbl").textContent = S.cmp.length ? "Il tuo confronto · "+S.cmp.length+" di 3 (tocca per togliere)" : "Il tuo confronto · aggiungi fino a 3 corsi";
+    $("#trayGo").disabled = !S.cmp.length;
+    $$("[data-unc]").forEach(function(b){ b.addEventListener("click",function(){ toggleCmp(b.dataset.unc); if(cur===3) drawCorsi(); }); });
   }
   function fillAtenei(){
     var a = {}; ALL.forEach(function(c){ a[c.at]=(a[c.at]||0)+1; });
@@ -809,7 +847,7 @@
     var C = S.cmp.map(function(i){return BYID[i];});
     var rows = [["Dove",function(c){return esc(c.at)+"<br>"+esc(c.se);}],["Tipo",function(c){return (c.k==="its"?"ITS":(c.tp==="ciclo_unico"?"Ciclo unico":"Triennale"))+", "+durata(c);}],
       ["Area",function(c){return esc(AREA[c.ar].nm);}],["Ammissione",function(c){return esc(ACC[c.ac]);}],["Lingua",function(c){return lingua(c)||"Italiano";}],["Note",function(c){return esc(c.no||"—");}]];
-    var html = '<div class="tablewrap"><table><thead><tr><th scope="col"><span class="sr">Voce</span></th>'+C.map(function(c){return '<th scope="col">'+esc(c.n)+'</th>';}).join("")+'</tr></thead><tbody>'+
+    var html = '<div class="tablewrap"><table><thead><tr><th scope="col"><span class="sr">Voce</span></th>'+C.map(function(c,k){return '<th scope="col"><span class="slot s'+LET[k]+' letter">'+LET[k]+'</span> '+esc(c.n)+'</th>';}).join("")+'</tr></thead><tbody>'+
       rows.map(function(r){ return '<tr><th scope="row">'+r[0]+'</th>'+C.map(function(c){return '<td>'+r[1](c)+'</td>';}).join("")+'</tr>'; }).join("")+'</tbody></table></div>';
     html += '<div class="sheet"><h3>I tuoi appunti</h3><p class="meta">Restano solo su questo dispositivo.</p><div class="fields">'+C.map(function(c){ var n=S.nt[c.id]||{};
       return '<div><p class="slist sn">'+esc(c.n)+'</p><label class="f">Perché mi interessa<textarea data-nt="'+c.id+'" data-k="p">'+esc(n.p||"")+'</textarea></label><label class="f" style="margin-top:8px">Cosa mi preoccupa<textarea data-nt="'+c.id+'" data-k="d">'+esc(n.d||"")+'</textarea></label></div>'; }).join("")+'</div></div>';
@@ -824,8 +862,9 @@
   function go(n){
     n=+n; cur=n;
     for(var i=1;i<=5;i++){ $("#s"+i).hidden = i!==n; }
-    $$(".rail [data-go]").forEach(function(b){ b.setAttribute("aria-current", String(+b.dataset.go===n)); });
+    $$(".rail [data-go]").forEach(function(b){ b.setAttribute("aria-current", String(+b.dataset.go===n)); if(b.parentNode.tagName==="LI") b.parentNode.classList.toggle("cur", +b.dataset.go===n); });
     if(n===2) drawAreas(); if(n===3) drawCorsi(); if(n===4) drawCal(); if(n===5) drawVerd();
+    renderTray();
     window.scrollTo(0,0); var h=$("#h"+n+"a"); if(h) h.focus({preventScroll:true});
     try{ history.replaceState(null,"","#passo"+n); }catch(e){}
   }
