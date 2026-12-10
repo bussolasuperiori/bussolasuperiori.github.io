@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js" defer></script>
 <style>
-  /* due porte d'ingresso: ragazzi e genitori (piu' quella per la Bussola Universita', in arrivo) */
+  /* tre porte d'ingresso: terza media, genitori, dopo il diploma */
   .doors{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:12px; margin-top:28px; max-width:860px}
   .door{display:block; border-radius:16px; padding:16px 20px; text-decoration:none; font-weight:800; font-size:18px; line-height:1.25}
   .door small{display:block; font-weight:600; font-size:14.5px; margin-top:4px; opacity:.9}
@@ -26,7 +26,8 @@
   .door:hover .arr{transform:translateX(4px)}
   .door.d1{background:#FF8163; color:#251009; box-shadow:0 10px 26px rgba(255,129,99,.3)}
   .door.d2{background:#FBFAF6; color:#16233A}
-  .door.d3{border:1.5px dashed rgba(251,250,246,.35); color:#B7C4D4; font-size:16px; cursor:default}
+  .door.d3{border:2px solid #4FD3C0; color:#FBFAF6}
+  .door.d3:hover{background:rgba(79,211,192,.1)}
   .door:focus-visible{outline:3px solid #4FD3C0; outline-offset:3px}
 </style>
 </head>
@@ -39,7 +40,8 @@
     <nav aria-label="Menu principale">
       <ul>
         <li><a href="bussola/">La Bussola</a></li>
-        <li><a href="#schede">Schede</a></li>
+        <li><a href="postdiploma/">Dopo il diploma</a></li>
+        <li class="hide-sm"><a href="#schede">Schede</a></li>
         <li><a href="famiglie.html">Per le famiglie</a></li>
       </ul>
     </nav>
@@ -64,12 +66,12 @@
     </svg>
     <div class="wrap">
       <p class="kicker rise"><img src="assets/logo-parole-insieme.png" alt="" width="526" height="166">Parole Insieme · Gallarate</p>
-      <h1 id="t-hero" class="rise">Scegliere la scuola superiore <em>con dati veri</em></h1>
-      <p class="sub rise">Strumenti gratuiti per ragazzi di terza media e per le loro famiglie, pensati per la provincia di Varese. Niente registrazione, niente pubblicità.</p>
+      <h1 id="t-hero" class="rise">Scegliere la strada <em>con dati veri</em></h1>
+      <p class="sub rise">Strumenti gratuiti per chi sceglie la scuola superiore, per chi sceglie cosa fare dopo il diploma e per le loro famiglie, pensati per la provincia di Varese e dintorni. Niente registrazione, niente pubblicità.</p>
       <div class="doors rise">
         <a class="door d1" href="bussola/">Sono in terza media <span class="arr" aria-hidden="true">→</span><small>Apri la Bussola: dai tuoi interessi alle scuole vicine a casa</small></a>
         <a class="door d2" href="famiglie.html">Sono un genitore <span class="arr" aria-hidden="true">→</span><small>Come aiutare nella scelta senza decidere al posto loro</small></a>
-        <p class="door d3">Sono in 4ª o 5ª superiore<small>Bussola Università: in preparazione</small></p>
+        <a class="door d3" href="postdiploma/">Sono in 4ª o 5ª superiore <span class="arr" aria-hidden="true">→</span><small>Bussola PostDiploma: università e ITS, con test e scadenze</small></a>
       </div>
     </div>
   </section>
@@ -94,6 +96,26 @@
         <li><span class="ico" aria-hidden="true">🧭</span><div><b>Passo 1 · Il tuo codice</b><span class="t">Tre lettere che dicono da dove conviene iniziare a guardare. Non hai fatto il test di Holland? Dentro trovi il link per farlo online.</span></div></li>
         <li><span class="ico" aria-hidden="true">🔍</span><div><b>Passi 2 e 3 · Indirizzi e confronto</b><span class="t">Licei, licei tecnologici e professionali (gli ex tecnici e professionali) e IeFP, con le scuole più vicine. Poi ne metti tre a confronto.</span></div></li>
         <li><span class="ico" aria-hidden="true">⚖️</span><div><b>Passi 4 e 5 · Le tue scuole e il verdetto</b><span class="t">Per ogni indirizzo scegli una scuola e guardi tre numeri da leggere con calma. Alla fine puoi mandare il riepilogo a casa.</span></div></li>
+      </ol>
+    </article>
+
+    <article class="feature" id="dopo-diploma" aria-labelledby="t-postdiploma" data-reveal>
+      <div>
+        <p class="eyebrow">Per la quarta e la quinta superiore</p>
+        <h2 id="t-postdiploma">Bussola PostDiploma</h2>
+        <p class="desc">Università o ITS? Parti dal tuo codice di Holland, scegli le aree che ti somigliano e trovi i corsi veri di Lombardia, Novara e Ticino: come si entra, quali test e quando, e un confronto tra tre corsi da portare agli open day.</p>
+        <dl class="stats" aria-label="In breve">
+          <div><dt>atenei</dt><dd>13</dd></div>
+          <div><dt>corsi di laurea</dt><dd>317</dd></div>
+          <div><dt>corsi ITS</dt><dd>131</dd></div>
+        </dl>
+        <p class="pill"><span aria-hidden="true">📅</span> Con le scadenze da salvare in calendario</p>
+        <div><a class="btn" href="postdiploma/">Apri la Bussola PostDiploma <span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
+      <ol class="steps-mini" aria-label="Come funziona">
+        <li><span class="ico" aria-hidden="true">🧭</span><div><b>Il tuo codice e le aree</b><span class="t">Dalle tre lettere di Holland alle aree di studio più vicine a te: sanità, ingegneria, economia, lettere e le altre.</span></div></li>
+        <li><span class="ico" aria-hidden="true">🎓</span><div><b>Lauree e ITS</b><span class="t">Corsi triennali, a ciclo unico e ITS, con il tipo di accesso: libero, con test, a numero programmato.</span></div></li>
+        <li><span class="ico" aria-hidden="true">🗓️</span><div><b>Scadenze e confronto</b><span class="t">Le date da non perdere e tre corsi a confronto, con le domande da fare agli open day.</span></div></li>
       </ol>
     </article>
 
@@ -168,6 +190,7 @@
       </div>
       <ul class="foot-nav" aria-label="Collegamenti">
         <li><a href="bussola/">La Bussola</a></li>
+        <li><a href="postdiploma/">Dopo il diploma</a></li>
         <li><a href="#schede">Schede da stampare</a></li>
         <li><a href="famiglie.html">Per le famiglie</a></li>
         <li><a href="privacy.html">Privacy</a></li>
